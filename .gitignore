@@ -1,0 +1,10 @@
+.deps/
+.work/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+/data/
+/models/
+/reports/*.tmp
+.env*
