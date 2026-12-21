@@ -1,0 +1,112 @@
+[
+  {
+    "parent":["Gardening", "Growing flowers, shrubs, fruit and vegetables in a garden."],
+    "children":[["Rose pruning", "Trimming rose bushes to encourage new flowers."], ["Indoor gardening", "Growing plants in pots indoors."], ["Winter vegetables", "Planning a garden for winter vegetable growing."]],
+    "peers":[["Garden stores", "Find shops that sell plants and gardening supplies."]]
+  },
+  {
+    "parent":["Ceramics", "Pottery, clay shaping, firing and glazing."],
+    "children":[["Porcelain ceramics", "Working with white porcelain clay."], ["Glazing", "Applying glazes to pottery before firing."], ["Wheel throwing", "Making clay pots on a spinning wheel."]],
+    "peers":[["Painting", "Creating paintings on walls, canvas or ceramics."]]
+  },
+  {
+    "parent":["Bird watching", "Identifying birds in their natural habitats."],
+    "children":[["Coastal bird watching", "Observing wild birds on the coast."], ["Warbler identification", "Identifying warbler species by song and plumage."]],
+    "peers":[["Bird photography", "Taking and editing pictures of birds."], ["Bird houses", "Building nest boxes for birds."]]
+  },
+  {
+    "parent":["Bicycle repair", "Maintenance and repair of bicycle parts including wheels and brakes."],
+    "children":[["Bicycle brake repair", "Servicing the brakes on a bike."], ["Flat tire patching", "Repairing a bicycle tube puncture."], ["Wheel truing", "Aligning bicycle wheels by adjusting spoke tension."]],
+    "peers":[["Bicycle rentals", "Renting a bicycle or spare parts."]]
+  },
+  {
+    "parent":["Art history", "The history of visual art movements, artists and their influences."],
+    "children":[["Modern art history", "The development of modern art."], ["Impressionism", "History of the impressionist art movement."]],
+    "peers":[["Historical fiction", "Novels about art and history."], ["Artist biographies", "Biographies of musicians, dancers and visual artists."]]
+  },
+  {
+    "parent":["Astronomy", "Research into stars, planets, comets and galaxies."],
+    "children":[["Stellar astronomy", "The study of stars."], ["Planetary orbits", "How planets orbit stars."], ["Comets", "Composition and motion of comets."]],
+    "peers":[["Science fiction", "Fictional stories involving astronomy and distant planets."]]
+  },
+  {
+    "parent":["Knitting", "Making knitted garments with yarn."],
+    "children":[["Sock knitting", "Knitting socks with wool yarn."], ["Rib stitch", "Using a rib stitch in knitting."]],
+    "peers":[["Crochet", "Making garments from yarn using a hook."], ["Weaving", "Making fabric on a loom."]]
+  },
+  {
+    "parent":["Museum admission", "Museum entry fees, tickets, and admission rules."],
+    "children":[["Group tickets", "Booking museum admission for school groups."], ["Museum admission refunds", "Refunds for unused museum tickets."], ["Discount eligibility", "Reduced museum entry fees for students."]],
+    "peers":[["Museum hours", "When the museum opens and closes."]]
+  },
+  {
+    "parent":["Library loans", "Borrowing books, returning items, renewals and overdue notices."],
+    "children":[["Book renewals", "Extending the due date on borrowed books."], ["Overdue notices", "Warnings about late library loans."], ["Returning items", "Where to drop off borrowed books."]],
+    "peers":[["Library membership", "Signing up for a library card."], ["Book reviews", "Reviewing books or authors."]]
+  },
+  {
+    "parent":["Chess", "Chess games, openings, strategies and tournaments."],
+    "children":[["Chess openings", "Playing the first moves in a chess game."], ["Endgame play", "Improving chess technique with few pieces left."], ["Blitz chess", "Playing chess with a tight time limit."]],
+    "peers":[["Board game design", "Creating games inspired by chess."]]
+  },
+  {
+    "parent":["Linguistics", "The study of language, grammar, phonology and syntax."],
+    "children":[["Historical linguistics", "The development of language over time."], ["Syntax", "The study of sentence structure."], ["Phonology", "Sound systems in language."]],
+    "peers":[["Language lessons", "Learning to use a new language."], ["Computer programming", "Languages and syntax for writing computer software."]]
+  },
+  {
+    "parent":["Recycling", "Sorting and recycling household waste."],
+    "children":[["Glass recycling", "Processing glass containers."], ["Plastic sorting", "Sorting plastics for recycling."]],
+    "peers":[["Waste collection", "Trash and recycling pickup schedules."], ["Reusable products", "Reducing household waste."]]
+  },
+  {
+    "parent":["Photography", "Equipment and methods for creating photographs."],
+    "children":[["Wildlife photography", "Photographing animals in the wild."], ["Macro photography", "Close photographs of small objects."]],
+    "peers":[["Wildlife conservation", "Protecting animal habitats."], ["Film festivals", "Events featuring movies and photography."]]
+  },
+  {
+    "parent":["Climbing", "Rock climbing, routes, gear and technique."],
+    "children":[["Indoor climbing", "Climbing on artificial walls."], ["Bouldering", "Climbing short routes close to the ground."], ["Climbing gear", "Selecting equipment for climbing."]],
+    "peers":[["Climbing plants", "Vines and other plants that climb walls."]]
+  },
+  {
+    "parent":["Mail delivery", "Delivery of letters and parcels by post."],
+    "children":[["Delayed mail delivery", "Handling overdue parcels and letters."], ["Lost parcel", "Tracking a parcel that went missing during mail delivery."]],
+    "peers":[["Address change", "Updating a contact address."], ["Mail delivery software", "Software for sending electronic mail."]]
+  },
+  {
+    "parent":["Orchestral music", "Compositions and performances by orchestras."],
+    "children":[["Romantic orchestral music", "Orchestral music of the romantic period."], ["Symphony performances", "Orchestras performing symphonies."]],
+    "peers":[["Orchestra jobs", "Finding an orchestral music teaching job."], ["Music streaming", "Listening to recorded music over the Internet."]]
+  },
+  {
+    "parent":["Mathematics", "Solving mathematical problems."],
+    "children":[["Algebra", "Working with variables and equations in mathematics."], ["Applied mathematics", "Solving real world problems with mathematical models."], ["Geometry", "Mathematics of shapes, lengths and angles."]],
+    "peers":[["Science", "Studying natural phenomena with experiments."]]
+  },
+  {
+    "parent":["Shoemaking", "Crafting footwear."],
+    "children":[["Sandal design", "Patterns and materials for shoemaking."], ["Shoemaking tools", "Use of awls, hammers and lasts for making shoes."], ["Boot making", "Making boots by hand."]],
+    "peers":[["Shopping for shoes", "Where to buy footwear."]]
+  },
+  {
+    "parent":["Tennis", "The sport played with a racket on a court."],
+    "children":[["Tennis scoring", "Keeping score when playing doubles."], ["Tennis lessons", "Learning strokes, serves and tactics."], ["Backhand", "Playing a backhand in tennis."]],
+    "peers":[["Squash", "A racket sport on an enclosed court."]]
+  },
+  {
+    "parent":["Guitar lessons", "Learning to play guitar."],
+    "children":[["Acoustic guitar lessons", "Picking chords and scales on an acoustic instrument."], ["Chords", "Practicing barre chords in guitar lessons."], ["Beginner guitar lessons", "Basic training for new players."]],
+    "peers":[["Guitar repair", "String replacement and repair."]]
+  },
+  {
+    "parent":["Water sports", "Recreational activities on the water."],
+    "children":[["Kayaking", "Using kayaks in competitive water sports."], ["Sailing", "Water sports using the wind and sails."], ["Team water sports", "Competitive water activities for teams."]],
+    "peers":[["Water quality", "Assessing pollution in recreational waterways."]]
+  },
+  {
+    "parent":["Metalworking", "Shaping objects from metal."],
+    "children":[["Welding", "Metalworking by joining metal parts together."], ["Sheet metalworking", "Bending, cutting and pressing sheets of metal."], ["Casting", "Metalworking with molds."]],
+    "peers":[["Metal detectors", "Locating metal objects underground."]]
+  }
+]
