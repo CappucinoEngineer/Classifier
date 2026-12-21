@@ -95,16 +95,39 @@ class Index:
         return out
 
 
+def competition_features(logits):
+    """Pairwise evidence plus its lead over the strongest alternative."""
+    if logits.shape[-1] == 1:
+        margin = np.zeros_like(logits)
+    else:
+        ranked = np.partition(logits, -2, axis=-1)
+        strongest = ranked[..., -1:]
+        rival = np.where(logits == strongest, ranked[..., -2:-1], strongest)
+        margin = np.clip(logits - rival, -10., 10.)
+    return np.stack([logits, margin], axis=-1)
+
+
 class Scorer:
     def __init__(self, encoder, topics):
         self.encoder = encoder
-        self.index = Index(topics, encoder.encode)
         params = json.loads((ROOT / "training" / f"{encoder.model}.json").read_text())
+        self.transform = None
+        if params.get("whiten"):
+            self.transform = np.load(ROOT / "training" / f"{encoder.model}-whitening.npy")
+        self.index = Index(topics, lambda items: self.project(encoder.encode(items)))
         self.coef = np.asarray(params["coef"])
         self.intercept = params["intercept"]
+        self.competition = params.get("competition")
         self.coverage_cutoff = params["coverage_cutoff"]
 
+    def project(self, vectors):
+        if self.transform is None:
+            return vectors
+        return normalized(vectors @ self.transform)
+
     def predict(self, text, ids):
-        x = self.index.features(text, self.encoder.vector(ids))
+        x = self.index.features(text, self.project(self.encoder.vector(ids)))
         logits = x @ self.coef + self.intercept
+        if self.competition is not None:
+            logits = competition_features(logits) @ self.competition[:-1] + self.competition[-1]
         return 1 / (1 + np.exp(-np.clip(logits, -35, 35)))
