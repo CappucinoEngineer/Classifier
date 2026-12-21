@@ -22,6 +22,10 @@ ASSETS = {
          "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474" if ARM else
          "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21")
     ],
+    "minilm-mac": [
+        ("models/minilm/tokenizer.json", MINI+"tokenizer.json", "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"),
+        ("models/minilm/model.safetensors", MINI+"model.safetensors", "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"),
+    ],
     "data": [
         ("data/clinc.json", RAW+"clinc/oos-eval/master/data/data_full.json", "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0"),
         ("data/bank.csv", RAW+"PolyAI-LDN/task-specific-datasets/master/banking_data/test.csv", "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"),

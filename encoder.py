@@ -42,7 +42,15 @@ class Encoder:
             self.weights = np.memmap(weights, dtype="<f4", mode="r", offset=size+8,
                                      shape=tuple(meta["shape"]))
             self.dim = 64
+        elif model == "minilm" and os.environ.get("MINILM_BACKEND", "onnx") == "mac":
+            if sys.platform != "darwin":
+                raise ValueError("The mac MiniLM backend requires macOS")
+            from minilm_numpy import MacMiniLM
+            self.native = MacMiniLM(base / "model.safetensors")
+            self.dim = 384
         elif model == "minilm":
+            if os.environ.get("MINILM_BACKEND", "onnx") != "onnx":
+                raise ValueError("MINILM_BACKEND must be onnx or mac")
             import onnxruntime as ort
             opts = ort.SessionOptions()
             opts.intra_op_num_threads = opts.inter_op_num_threads = 1
@@ -66,11 +74,15 @@ class Encoder:
         for start in range(0, len(ids), 222):
             chunk = ids[start:start+254]
             arr = np.array([[101, *chunk, 102]], dtype=np.int64)
-            out, = self.session.run(["last_hidden_state"], {
-                "input_ids": arr, "attention_mask": np.ones_like(arr),
-                "token_type_ids": np.zeros_like(arr)})
+            if hasattr(self, "native"):
+                states = self.native.forward(arr[0])
+            else:
+                out, = self.session.run(["last_hidden_state"], {
+                    "input_ids": arr, "attention_mask": np.ones_like(arr),
+                    "token_type_ids": np.zeros_like(arr)})
+                states = out[0]
             final = start + len(chunk) == len(ids)
-            total += out[0, 0 if start == 0 else 33:None if final else -1].sum(axis=0)
+            total += states[0 if start == 0 else 33:None if final else -1].sum(axis=0)
             if final:
                 break
         return normalized(total)

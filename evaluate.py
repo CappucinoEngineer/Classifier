@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 from collections import Counter
@@ -152,7 +153,8 @@ def main():
                 print(f"{domain}/{shape} examples={examples} {result['status']} {scores}",
                       file=sys.stderr, flush=True)
     status = next(s for s in ("fail", "inconclusive", "pass") if any(r["status"] == s for r in runs))
-    report = json.dumps({"model": args.model, "quality_status": status, "limits": LIMITS,
+    report = json.dumps({"model": args.model, "backend": os.environ.get("MINILM_BACKEND", "onnx") if args.model == "minilm" else "static",
+                         "quality_status": status, "limits": LIMITS,
                          "runs": runs}, indent=2, allow_nan=False) + "\n"
     if args.output:
         with args.output.open("x", encoding="utf8") as stream:

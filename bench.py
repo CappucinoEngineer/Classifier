@@ -208,7 +208,8 @@ def main():
     config = yaml.safe_load(contents)
     topics = config["topics"]
     report = {
-        "model": args.model, "host": environment(), "config_sha256": hashlib.sha256(contents).hexdigest(),
+        "model": args.model, "backend": os.environ.get("MINILM_BACKEND", "onnx") if args.model == "minilm" else "static",
+        "host": environment(), "config_sha256": hashlib.sha256(contents).hexdigest(),
         "topic_count": len(topics), "offered_rps": args.rps,
         "method": ("Fixed schedule. Startup excluded. Synthetic mixed lengths. "
                    "Null percentile means invalid output. 1024 is comparison-only. "

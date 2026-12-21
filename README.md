@@ -53,6 +53,13 @@ In streaming mode, the CLI checks for a changed file before processing each reco
 
 For the smaller Potion comparison, run `python3 tools/fetch.py potion` and pass `--model potion` to either CLI mode. The fetcher verifies pinned SHA-256 hashes and preserves existing files. Topic and tokenizer vectors remain local. Adding topics requires no training.
 
+On macOS, you can also run the same six MiniLM layers with full-precision weights. This backend uses NumPy matrix operations, memory-mapped weights, and a tanh approximation to GELU. A NumPy build linked to Accelerate was used for the M4 benchmarks. Select the backend explicitly for either CLI mode, evaluation or benchmarking.
+
+```sh
+python3 tools/fetch.py minilm-mac
+MINILM_BACKEND=mac ./classifier --config topics.yaml --text "Why was my card declined?"
+```
+
 ## Verification
 
 ```sh
