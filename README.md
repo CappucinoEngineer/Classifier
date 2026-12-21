@@ -1,4 +1,4 @@
-# English topic classifier
+# topic classifier - LLM
 
 A local command-line classifier for applications with a changing topic allowlist. Give it English topic descriptions and an English prompt. It returns up to three topic names with confidence scores in JSON. The application owns the decision to forward the prompt. See [evaluation results](reports/README.md) before using its predictions for routing.
 
