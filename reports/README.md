@@ -8,6 +8,17 @@ The competition scorer reduced the proportion of unrelated prompts receiving a g
 
 On the Mac backend with the baseline scorer and examples, general intent precision was 96.48% and recall was 80.53%. Unrelated false matches remained at 3.91% and 19% of mixed requests missed the unmatched portion. Safety intent precision was 99.00% and recall was 48.77%. Each of the twelve domain/configuration combinations missed at least one release target. [Mac baseline scorer](quality-minilm-mac-baseline.json)
 
+### Mac backend timing
+
+The M4 processed 100 requests per configuration at 5 requests/s with 25 topics. All 400 responses passed the JSON checks. Compact P95 at the 512-token limit improved from 158.7 ms on INT8 ONNX to 85.7 ms on the Mac backend. The seven-token prompt reached 12.2 ms P95 in the same stream. The full workload exceeded both the 50 ms and 128 MB targets. macOS did not enforce a 1-vCPU cap. [Full latency breakdown](latency-minilm-mac.json)
+
+| Token limit | Output | Streaming P95 | Peak RSS | Cold single prompt |
+| ---: | --- | ---: | ---: | ---: |
+| 512 | compact | 85.7 ms | 200.1 MB | 407.1 ms |
+| 512 | verbose | 88.4 ms | 200.4 MB | 423.6 ms |
+| 1024 | compact | 137.0 ms | 208.2 MB | 437.9 ms |
+| 1024 | verbose | 137.1 ms | 196.2 MB | 450.7 ms |
+
 ## Original release measurements
 
 Both encoders failed the quality criteria. The CLI is available for evaluation. A safety harness that depends on the agreed accuracy targets requires better coverage of unseen topics and mixed requests.
