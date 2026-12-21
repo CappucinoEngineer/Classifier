@@ -1,0 +1,227 @@
+{
+  "model": "minilm",
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "cpu": "Apple M4",
+    "python": "3.12.4",
+    "visible_cgroup_root": {},
+    "affinity_cpus": null
+  },
+  "config_sha256": "f1dcf8e8fcf27bce9c6e378c46cbc2e253dd44c7518fe438aa91a7017c4a0b8e",
+  "topic_count": 25,
+  "offered_rps": 5,
+  "method": "Fixed schedule. Startup excluded. Synthetic mixed lengths. Null percentile means invalid output. 1024 is comparison-only. Resource limits must be imposed externally.",
+  "tokens_per_prompt": {
+    "short": 7,
+    "mixed": 13,
+    "context": 100,
+    "limit": "configured maximum"
+  },
+  "runs": [
+    {
+      "limit": 512,
+      "mode": "compact",
+      "single_prompt_ms": 476.048,
+      "startup_to_first_ms": 320.793,
+      "stream_peak_rss_bytes": 206471168,
+      "stream_elapsed_ms": 19845.165,
+      "overall": {
+        "requests": 100,
+        "errors": 0,
+        "missed_50ms": 30,
+        "p50_ms": 20.414,
+        "p95_ms": 158.692,
+        "p99_ms": 163.781
+      },
+      "by_prompt": {
+        "limit": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 25,
+          "p50_ms": 155.954,
+          "p95_ms": 163.781,
+          "p99_ms": 184.703
+        },
+        "short": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 0,
+          "p50_ms": 7.442,
+          "p95_ms": 7.908,
+          "p99_ms": 8.099
+        },
+        "mixed": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 0,
+          "p50_ms": 18.384,
+          "p95_ms": 20.256,
+          "p99_ms": 20.414
+        },
+        "context": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 5,
+          "p50_ms": 47.085,
+          "p95_ms": 50.748,
+          "p99_ms": 51.235
+        }
+      },
+      "within_latency_target": false
+    },
+    {
+      "limit": 512,
+      "mode": "verbose",
+      "single_prompt_ms": 337.952,
+      "startup_to_first_ms": 316.999,
+      "stream_peak_rss_bytes": 208896000,
+      "stream_elapsed_ms": 19847.32,
+      "overall": {
+        "requests": 100,
+        "errors": 0,
+        "missed_50ms": 28,
+        "p50_ms": 19.39,
+        "p95_ms": 157.159,
+        "p99_ms": 159.567
+      },
+      "by_prompt": {
+        "limit": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 25,
+          "p50_ms": 156.31,
+          "p95_ms": 159.567,
+          "p99_ms": 159.838
+        },
+        "short": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 0,
+          "p50_ms": 6.085,
+          "p95_ms": 7.671,
+          "p99_ms": 7.935
+        },
+        "mixed": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 0,
+          "p50_ms": 16.881,
+          "p95_ms": 18.95,
+          "p99_ms": 19.39
+        },
+        "context": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 3,
+          "p50_ms": 47.32,
+          "p95_ms": 51.333,
+          "p99_ms": 51.427
+        }
+      },
+      "within_latency_target": false
+    },
+    {
+      "limit": 1024,
+      "mode": "compact",
+      "single_prompt_ms": 334.202,
+      "startup_to_first_ms": 314.686,
+      "stream_peak_rss_bytes": 213041152,
+      "stream_elapsed_ms": 19851.092,
+      "overall": {
+        "requests": 100,
+        "errors": 0,
+        "missed_50ms": 57,
+        "p50_ms": 51.092,
+        "p95_ms": 278.346,
+        "p99_ms": 282.136
+      },
+      "by_prompt": {
+        "limit": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 25,
+          "p50_ms": 275.049,
+          "p95_ms": 282.136,
+          "p99_ms": 296.273
+        },
+        "short": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 24,
+          "p50_ms": 77.009,
+          "p95_ms": 84.04,
+          "p99_ms": 98.318
+        },
+        "mixed": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 0,
+          "p50_ms": 11.609,
+          "p95_ms": 12.222,
+          "p99_ms": 14.017
+        },
+        "context": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 8,
+          "p50_ms": 49.263,
+          "p95_ms": 51.092,
+          "p99_ms": 51.36
+        }
+      },
+      "within_latency_target": null
+    },
+    {
+      "limit": 1024,
+      "mode": "verbose",
+      "single_prompt_ms": 374.353,
+      "startup_to_first_ms": 318.584,
+      "stream_peak_rss_bytes": 212647936,
+      "stream_elapsed_ms": 19849.657,
+      "overall": {
+        "requests": 100,
+        "errors": 0,
+        "missed_50ms": 53,
+        "p50_ms": 50.316,
+        "p95_ms": 278.044,
+        "p99_ms": 280.163
+      },
+      "by_prompt": {
+        "limit": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 25,
+          "p50_ms": 276.613,
+          "p95_ms": 280.163,
+          "p99_ms": 280.785
+        },
+        "short": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 24,
+          "p50_ms": 78.479,
+          "p95_ms": 82.124,
+          "p99_ms": 82.831
+        },
+        "mixed": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 0,
+          "p50_ms": 9.972,
+          "p95_ms": 11.98,
+          "p99_ms": 12.158
+        },
+        "context": {
+          "requests": 25,
+          "errors": 0,
+          "missed_50ms": 4,
+          "p50_ms": 48.717,
+          "p95_ms": 50.316,
+          "p99_ms": 50.492
+        }
+      },
+      "within_latency_target": null
+    }
+  ],
+  "peak_child_rss_bytes": 213041152
+}

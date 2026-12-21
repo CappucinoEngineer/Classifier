@@ -42,3 +42,18 @@ Each JSON report includes counts, Wilson intervals, source counts and digests fo
 ## Runtime measurements
 
 The benchmark runs on the local Apple M4 with one inference thread per model. The local operating system controls scheduling and resident memory. The release specification calls for a CPU-only server limited to 1 vCPU and 128 MB.
+
+Each configuration received 100 valid requests after startup at a fixed rate of 5 requests/s with 25 cached topics. The workload includes full-length inputs. Memory below is the observed streaming process peak in decimal MB.
+
+| Model | Limit | Output | P95 ms | Peak MB | Single prompt launch to result ms | Errors |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| potion | 512 | compact | 9.5 | 57.0 | 142.7 | 0 |
+| potion | 512 | verbose | 9.4 | 55.7 | 108.3 | 0 |
+| potion | 1024 | compact | 12.2 | 59.2 | 110.7 | 0 |
+| potion | 1024 | verbose | 12.5 | 59.7 | 107.6 | 0 |
+| minilm | 512 | compact | 158.7 | 206.5 | 476.0 | 0 |
+| minilm | 512 | verbose | 157.2 | 208.9 | 338.0 | 0 |
+| minilm | 1024 | compact | 278.3 | 213.0 | 334.2 | 0 |
+| minilm | 1024 | verbose | 278.0 | 212.6 | 374.4 | 0 |
+
+[Potion timing report](latency-potion.json) · [MiniLM timing report](latency-minilm.json)
