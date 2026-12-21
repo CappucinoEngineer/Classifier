@@ -1,0 +1,69 @@
+# English topic classifier
+
+A local command-line classifier for applications with a changing topic allowlist. Give it English topic descriptions and an English prompt. It returns up to three topic names with confidence scores in JSON. The application owns the decision to forward the prompt. See [evaluation results](reports/README.md) before using its predictions for routing.
+
+## Run locally
+
+Use Python 3.12. The default encoder uses Model2Vec Potion 2M. Install the runtime and fetch its tokenizer and weights once. The CLI uses the local files for subsequent inference.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 tools/fetch.py potion
+./classifier --config topics.yaml --text "Why was my credit card declined?"
+```
+
+For a persistent process, send one JSON object per line through standard input. The process flushes each result to standard output and writes diagnostics to standard error. A malformed or oversized record produces a JSON error. Processing resumes on the next line.
+
+```sh
+printf '%s\n' '{"text":"Why was my card declined and write a poem about the moon?"}' |
+  ./classifier --config topics.yaml --stream --verbose
+```
+
+## Configure the classifier
+
+The included [topics.yaml](topics.yaml) defines 25 topics. JSON accepts the same fields. A topic requires a unique name and description. Positive examples illustrate a match. Negative examples distinguish a nearby request that falls outside its scope.
+
+```yaml
+classifier:
+  max_tokens: 512
+  max_topics: 3
+  confidence_threshold: 0.95
+  verbose: false
+topics:
+  - name: Declined card payment
+    description: A card purchase was rejected at checkout.
+    examples:
+      positive: ["Why was my card declined?", "The shop rejected my payment."]
+      negative: ["How do I activate a replacement card?"]
+```
+
+Set `--threshold off` to inspect the highest scoring candidates. Otherwise a score must strictly exceed the configured cutoff. A completed request with no qualifying topics returns `{"topics":[]}`. At the default input limit, a 513-token input returns `{"error":"input_too_long","max_tokens":512,"input_tokens":513}`. The selected encoder's tokenizer determines the count. Use `--max-tokens 1024` for the second supported benchmark profile.
+
+In streaming mode, the CLI checks for a changed file before processing each record. It builds a replacement topic index and relationships together. A failed reload preserves the last valid configuration. Automatic directional links let a qualifying specific intent suppress its broader topic for the same request. Ambiguous links can leave both labels eligible. Compact and verbose modes share their topic list. Verbose mode also returns `mixed_topic` and `has_unmatched_request`.
+
+## Model choice
+
+| Approach | Resource and accuracy tradeoff |
+| --- | --- |
+| [Potion 2M](https://huggingface.co/minishlab/potion-base-2M) | A 7.56 MB static embedding table supports local inference. Averaging token representations can lose word order and distinctions between similar requests. |
+| [MiniLM L6 INT8](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/main/onnx) | A 23 MB contextual model can improve recall. The CLI uses ONNX Runtime on one inference thread and overlapping windows for long prompts. Runtime memory and latency are measured separately. |
+| [MiniLM NLI cross-encoder](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768) | The design reference compares a prompt with each topic definition directly. With 25 topics it requires up to 25 pair evaluations per segment. The shipped benchmark compares the first two candidates. |
+
+To try MiniLM, install the development requirements, fetch its CPU-specific model and add `--model minilm` to either CLI mode. The fetcher verifies pinned SHA-256 hashes and preserves existing files. Topic and tokenizer vectors remain local. Adding topics requires no training.
+
+## Verification
+
+```sh
+python3 -m pip install -r requirements-dev.txt
+python3 tools/fetch.py potion minilm data
+python3 -B -m unittest discover -s tests
+python3 -B -m unittest evaluation.test_protocol
+python3 -B evaluate.py --model potion
+python3 -B bench.py --model potion
+```
+
+Use `--model minilm` to repeat the same checks. The evaluation measures predictions on broad topics, specific intents and overlapping definitions, with and without configuration examples. It reports recall, precision, false matches on wholly unrelated prompts and missed unrelated requests in mixed inputs. General and safety suites must each pass. The default benchmark measures end-to-end streaming P95 at 5 requests/s with 25 topics, under a required budget of 1 vCPU and 128 MB. The 50 ms target applies to the 512-token profile. The 1,024-token run and single-prompt startup are reported separately.
+
+Weights and datasets stay outside Git. The fitted scoring parameters and the directional relationship model are included. To reproduce training, run `python3 -B training/fit.py potion minilm` and `python3 -B -m training.relations_fit`. See the [evaluation protocol and dataset provenance](evaluation/README.md).

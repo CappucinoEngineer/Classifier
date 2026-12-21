@@ -1,0 +1,44 @@
+# Verification results
+
+## Release status
+
+Both encoders failed the quality criteria. The CLI is available for evaluation. A safety harness that depends on the agreed accuracy targets requires better coverage of unseen topics and mixed requests.
+
+The tests used the strict default confidence threshold above 0.95. Each model processed 12,228 inputs across 12 combinations of domain, topic granularity and optional examples. Prompts recur across configurations, so these counts describe invocations. All invocations returned parseable JSON.
+
+| Model | Domain | Topic set | Examples | Precision | Recall | Unrelated false matches | Missed unmatched request in mixed prompts |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| potion | general | broad | No | 88.3% | 16.9% | 0.5% | 48.0% |
+| potion | general | broad | Yes | 90.3% | 10.9% | 0.5% | 51.0% |
+| potion | general | intent | No | 94.7% | 51.1% | 1.7% | 24.0% |
+| potion | general | intent | Yes | 96.9% | 52.4% | 1.5% | 16.0% |
+| potion | general | mixed | No | 87.5% | 35.8% | 0.7% | 38.0% |
+| potion | general | mixed | Yes | 93.0% | 39.5% | 0.5% | 41.0% |
+| potion | safety | broad | No | 98.6% | 15.8% | 0.2% | 57.0% |
+| potion | safety | broad | Yes | 100.0% | 9.5% | 0.0% | 64.0% |
+| potion | safety | intent | No | 93.5% | 24.9% | 1.5% | 41.0% |
+| potion | safety | intent | Yes | 98.8% | 20.4% | 0.2% | 43.0% |
+| potion | safety | mixed | No | 85.9% | 18.3% | 0.7% | 45.3% |
+| potion | safety | mixed | Yes | 89.7% | 11.7% | 0.0% | 49.3% |
+| minilm | general | broad | No | 94.2% | 42.3% | 2.7% | 35.0% |
+| minilm | general | broad | Yes | 95.5% | 34.4% | 1.5% | 37.0% |
+| minilm | general | intent | No | 95.7% | 69.0% | 3.7% | 19.0% |
+| minilm | general | intent | Yes | 96.5% | 80.2% | 3.9% | 17.0% |
+| minilm | general | mixed | No | 83.0% | 48.0% | 1.5% | 25.0% |
+| minilm | general | mixed | Yes | 92.7% | 61.3% | 2.0% | 21.0% |
+| minilm | safety | broad | No | 92.6% | 29.0% | 1.3% | 41.0% |
+| minilm | safety | broad | Yes | 90.6% | 24.6% | 0.9% | 49.0% |
+| minilm | safety | intent | No | 92.3% | 50.2% | 2.8% | 33.0% |
+| minilm | safety | intent | Yes | 99.0% | 50.2% | 0.4% | 40.0% |
+| minilm | safety | mixed | No | 89.9% | 44.7% | 2.6% | 32.0% |
+| minilm | safety | mixed | Yes | 95.7% | 51.7% | 1.1% | 30.7% |
+
+Required precision is at least 95% and recall at least 80%. At most 1% of wholly unrelated prompts may receive a topic. At most 5% of known-plus-unrelated prompts may miss the unrelated part.
+
+MiniLM with examples achieved 96.5% precision and 80.2% recall on general intents. Its unrelated false-match rate was 3.9%, and it missed the unmatched part of 17% of mixed requests. On safety intents with examples, it reached 99.0% precision and 50.2% recall. The held-out evidence shows that assigning fewer labels can keep precision high while missing relevant topics.
+
+Each JSON report includes counts, Wilson intervals, source counts and digests for sample errors. Public source prompts and corresponding topic configurations are reproducible with the evaluation scripts. [Potion quality details](quality-potion.json) · [MiniLM quality details](quality-minilm.json) · [Evaluation protocol](../evaluation/README.md)
+
+## Runtime measurements
+
+The benchmark runs on the local Apple M4 with one inference thread per model. The local operating system controls scheduling and resident memory. The release specification calls for a CPU-only server limited to 1 vCPU and 128 MB.
