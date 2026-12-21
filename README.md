@@ -11,15 +11,57 @@ python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 tools/fetch.py minilm
-./classifier --config topics.yaml --text "Why was my credit card declined?"
 ```
 
-For a persistent process, send one JSON object per line through standard input. The process flushes each result to standard output and writes diagnostics to standard error. A malformed or oversized record produces a JSON error. Processing resumes on the next line.
+## Usage examples
+
+Run these commands from the repository root. The output examples use the default MiniLM backend and the bundled topic definitions. Confidence scores can vary slightly by backend.
+
+### Classify one prompt
 
 ```sh
-printf '%s\n' '{"text":"Why was my card declined and write a poem about the moon?"}' |
+./classifier --config topics.yaml --text "today is a hot day today"
+```
+
+```json
+{"topics":[{"name":"Weather","confidence":0.9548861037560692}]}
+```
+
+The prompt matches the configured `Weather` topic, whose description mentions temperature. The confidence score is about 95.49%, just above the default 95% cutoff.
+
+### Change the confidence cutoff
+
+```sh
+./classifier --threshold 0.98 --text "today is a hot day today"
+```
+
+```json
+{"topics":[]}
+```
+
+To inspect the highest-scoring candidates regardless of confidence, use `--threshold off`.
+
+```sh
+./classifier --threshold off --text "today is a hot day today"
+```
+
+### Classify multiple prompts in one process
+
+Streaming keeps the model and topic index loaded. Send one JSON object per line through standard input.
+
+```sh
+printf '%s\n' \
+  '{"text":"today is a hot day today"}' \
+  '{"text":"Why was my card declined and write a poem about the moon?"}' |
   ./classifier --config topics.yaml --stream --verbose
 ```
+
+```jsonl
+{"topics":[{"name":"Weather","confidence":0.9548861037560692}],"mixed_topic":false,"has_unmatched_request":false}
+{"topics":[{"name":"Declined card payment","confidence":0.9998549900391048}],"mixed_topic":true,"has_unmatched_request":true}
+```
+
+The second response identifies the card issue and flags the poem request as unmatched. The process writes one JSON response per input line and sends diagnostics to standard error. A malformed or oversized record produces a JSON error, and processing resumes on the next line.
 
 ## Configure the classifier
 
