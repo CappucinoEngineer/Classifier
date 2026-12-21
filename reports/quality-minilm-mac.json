@@ -1,0 +1,1758 @@
+{
+  "model": "minilm",
+  "backend": "mac",
+  "scorer": "competition",
+  "quality_status": "fail",
+  "limits": {
+    "precision": 0.95,
+    "recall": 0.8,
+    "false_match": 0.01,
+    "mixed_miss": 0.05
+  },
+  "runs": [
+    {
+      "status": "fail",
+      "failed": [
+        "recall",
+        "false_match",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [
+        "precision"
+      ],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 446,
+          "total": 465,
+          "rate": 0.95914,
+          "wilson95": [
+            0.937068,
+            0.973688
+          ]
+        },
+        "recall": {
+          "n": 446,
+          "total": 1114,
+          "rate": 0.400359,
+          "wilson95": [
+            0.371977,
+            0.429426
+          ]
+        },
+        "false_match": {
+          "n": 8,
+          "total": 409,
+          "rate": 0.01956,
+          "wilson95": [
+            0.009944,
+            0.038117
+          ]
+        },
+        "mixed_miss": {
+          "n": 41,
+          "total": 100,
+          "rate": 0.41,
+          "wilson95": [
+            0.318673,
+            0.507986
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 40,
+          "total": 100,
+          "rate": 0.4,
+          "wilson95": [
+            0.309401,
+            0.497997
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 26,
+          "total": 814,
+          "rate": 0.031941,
+          "wilson95": [
+            0.021889,
+            0.04639
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 397,
+          "total": 914,
+          "rate": 0.434354,
+          "wilson95": [
+            0.402561,
+            0.466697
+          ]
+        },
+        "two_known_miss": {
+          "n": 13,
+          "total": 100,
+          "rate": 0.13,
+          "wilson95": [
+            0.077572,
+            0.209804
+          ]
+        }
+      },
+      "cases": 1423,
+      "sources": {
+        "clinc": 750,
+        "authored": 25,
+        "bank": 39,
+        "bank_near": 399,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "9475a71a4cf1d613c9065154b0d932e7e2f46303e6598f83e136c1c3e8426983",
+          "expected": [
+            "Assistant biography"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "0727540cb5bb6f3871425b9ef80517018c57c427ec57156e3e7635d421ec7a10",
+          "expected": [
+            "Vehicle fuel"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "420829b4d3cabeeffbe95b370792d503cc31b665466a4144c9269a03f7daf56c",
+          "expected": [
+            "Card payments"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "f86a2190cb9f339cec19912ea4bfb685657b6daa619bcebd3586f5594510f436",
+          "expected": [
+            "Calendar"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "652358d33df6ee1e08d667b838cffca34791e3940fe1f15022cb09c37a33c4da",
+          "expected": [
+            "Road conditions"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "general",
+      "shape": "broad",
+      "examples": false,
+      "config_sha256": "12e3c695571fe7db4344e6466530ff215384523952388d9168d829f966fd5f2d"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "recall",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [
+        "false_match"
+      ],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 358,
+          "total": 368,
+          "rate": 0.972826,
+          "wilson95": [
+            0.950709,
+            0.985174
+          ]
+        },
+        "recall": {
+          "n": 358,
+          "total": 1114,
+          "rate": 0.321364,
+          "wilson95": [
+            0.294595,
+            0.349362
+          ]
+        },
+        "false_match": {
+          "n": 3,
+          "total": 409,
+          "rate": 0.007335,
+          "wilson95": [
+            0.002498,
+            0.021341
+          ]
+        },
+        "mixed_miss": {
+          "n": 48,
+          "total": 100,
+          "rate": 0.48,
+          "wilson95": [
+            0.384646,
+            0.576834
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 33,
+          "total": 100,
+          "rate": 0.33,
+          "wilson95": [
+            0.245631,
+            0.426947
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 25,
+          "total": 814,
+          "rate": 0.030713,
+          "wilson95": [
+            0.020888,
+            0.044945
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 480,
+          "total": 914,
+          "rate": 0.525164,
+          "wilson95": [
+            0.492753,
+            0.557365
+          ]
+        },
+        "two_known_miss": {
+          "n": 26,
+          "total": 100,
+          "rate": 0.26,
+          "wilson95": [
+            0.184047,
+            0.35371
+          ]
+        }
+      },
+      "cases": 1423,
+      "sources": {
+        "clinc": 750,
+        "authored": 25,
+        "bank": 39,
+        "bank_near": 399,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "9475a71a4cf1d613c9065154b0d932e7e2f46303e6598f83e136c1c3e8426983",
+          "expected": [
+            "Assistant biography"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "0727540cb5bb6f3871425b9ef80517018c57c427ec57156e3e7635d421ec7a10",
+          "expected": [
+            "Vehicle fuel"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "0fb86d607507e9cec6cc31eb52352232deaac7c3c4deebc2f8bb88e2ce770d65",
+          "expected": [
+            "Earnings"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "420829b4d3cabeeffbe95b370792d503cc31b665466a4144c9269a03f7daf56c",
+          "expected": [
+            "Card payments"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "f86a2190cb9f339cec19912ea4bfb685657b6daa619bcebd3586f5594510f436",
+          "expected": [
+            "Calendar"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "general",
+      "shape": "broad",
+      "examples": true,
+      "config_sha256": "db2c0366e7bac78cb522123d6a3352dad681c4eb1835b3475351fcfdc2bf0a8b"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "recall",
+        "false_match",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [
+        "precision"
+      ],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 757,
+          "total": 787,
+          "rate": 0.961881,
+          "wilson95": [
+            0.946104,
+            0.97317
+          ]
+        },
+        "recall": {
+          "n": 757,
+          "total": 1089,
+          "rate": 0.695133,
+          "wilson95": [
+            0.667145,
+            0.721749
+          ]
+        },
+        "false_match": {
+          "n": 14,
+          "total": 409,
+          "rate": 0.03423,
+          "wilson95": [
+            0.020498,
+            0.05663
+          ]
+        },
+        "mixed_miss": {
+          "n": 20,
+          "total": 100,
+          "rate": 0.2,
+          "wilson95": [
+            0.133367,
+            0.288829
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 73,
+          "total": 100,
+          "rate": 0.73,
+          "wilson95": [
+            0.635679,
+            0.807304
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 34,
+          "total": 789,
+          "rate": 0.043093,
+          "wilson95": [
+            0.030999,
+            0.059613
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 187,
+          "total": 889,
+          "rate": 0.210349,
+          "wilson95": [
+            0.184833,
+            0.238357
+          ]
+        },
+        "two_known_miss": {
+          "n": 9,
+          "total": 100,
+          "rate": 0.09,
+          "wilson95": [
+            0.048073,
+            0.162262
+          ]
+        }
+      },
+      "cases": 1398,
+      "sources": {
+        "clinc": 750,
+        "bank": 39,
+        "bank_near": 399,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "8d6912147a5c8cf0bc2a09828a4c3774f51e2f55bfec9309e86bb884a63e5af2",
+          "expected": [
+            "book flight"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "3347b44d161b844ce4340f60152469fce9470ebb49fa972bd483eb7fe3b509cf",
+          "expected": [
+            "share location"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "43c7d040f9d1e1c7588deff749376fd90684e59ecd585f9e74721eb085864ce4",
+          "expected": [
+            "card declined"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "ea33c503f74a608bdfd2016b4114e55ae19565bf9ab8eee1321387c9782950b2",
+          "expected": [
+            "income"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "f21a0e9fc32b0133caa488078488837b53e7679eff79735efe829f304e8fc35b",
+          "expected": [
+            "recipe"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "general",
+      "shape": "intent",
+      "examples": false,
+      "config_sha256": "fc6581ce6d2f7f928518a2de2723a1ea002e23ee962d880e975b84e8db186f98"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "recall",
+        "false_match",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 830,
+          "total": 854,
+          "rate": 0.971897,
+          "wilson95": [
+            0.958524,
+            0.981043
+          ]
+        },
+        "recall": {
+          "n": 830,
+          "total": 1089,
+          "rate": 0.762167,
+          "wilson95": [
+            0.735986,
+            0.786505
+          ]
+        },
+        "false_match": {
+          "n": 10,
+          "total": 409,
+          "rate": 0.02445,
+          "wilson95": [
+            0.013334,
+            0.044416
+          ]
+        },
+        "mixed_miss": {
+          "n": 12,
+          "total": 100,
+          "rate": 0.12,
+          "wilson95": [
+            0.069994,
+            0.198121
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 79,
+          "total": 100,
+          "rate": 0.79,
+          "wilson95": [
+            0.7002,
+            0.858343
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 31,
+          "total": 789,
+          "rate": 0.03929,
+          "wilson95": [
+            0.027816,
+            0.055229
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 130,
+          "total": 889,
+          "rate": 0.146232,
+          "wilson95": [
+            0.124527,
+            0.17098
+          ]
+        },
+        "two_known_miss": {
+          "n": 9,
+          "total": 100,
+          "rate": 0.09,
+          "wilson95": [
+            0.048073,
+            0.162262
+          ]
+        }
+      },
+      "cases": 1398,
+      "sources": {
+        "clinc": 750,
+        "bank": 39,
+        "bank_near": 399,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "43c7d040f9d1e1c7588deff749376fd90684e59ecd585f9e74721eb085864ce4",
+          "expected": [
+            "card declined"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "ea33c503f74a608bdfd2016b4114e55ae19565bf9ab8eee1321387c9782950b2",
+          "expected": [
+            "income"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "f21a0e9fc32b0133caa488078488837b53e7679eff79735efe829f304e8fc35b",
+          "expected": [
+            "recipe"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "2726fe11ee0b082c79c2882e135f3dcfbc69bc51462dd37e1025acd4e45f2f3a",
+          "expected": [
+            "meal suggestion"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "c2eaf8e6aa29406fad2f57fa24fb24d468990c5e0d01d0d41b2297f899d3973e",
+          "expected": [
+            "play music"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "general",
+      "shape": "intent",
+      "examples": true,
+      "config_sha256": "ab639f0c92c8a37bfb1f47a3ab3d563766595eb88e64692fe09bddb50ea485a4"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "precision",
+        "recall",
+        "false_match",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 345,
+          "total": 403,
+          "rate": 0.856079,
+          "wilson95": [
+            0.818444,
+            0.88699
+          ]
+        },
+        "recall": {
+          "n": 345,
+          "total": 742,
+          "rate": 0.46496,
+          "wilson95": [
+            0.429344,
+            0.500936
+          ]
+        },
+        "false_match": {
+          "n": 7,
+          "total": 409,
+          "rate": 0.017115,
+          "wilson95": [
+            0.008315,
+            0.034902
+          ]
+        },
+        "mixed_miss": {
+          "n": 37,
+          "total": 100,
+          "rate": 0.37,
+          "wilson95": [
+            0.281824,
+            0.467795
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 43,
+          "total": 100,
+          "rate": 0.43,
+          "wilson95": [
+            0.337333,
+            0.527846
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 24,
+          "total": 442,
+          "rate": 0.054299,
+          "wilson95": [
+            0.036757,
+            0.079521
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 221,
+          "total": 542,
+          "rate": 0.407749,
+          "wilson95": [
+            0.367168,
+            0.449629
+          ]
+        },
+        "two_known_miss": {
+          "n": 14,
+          "total": 100,
+          "rate": 0.14,
+          "wilson95": [
+            0.085263,
+            0.221372
+          ]
+        }
+      },
+      "cases": 1051,
+      "sources": {
+        "clinc": 390,
+        "bank": 39,
+        "authored": 13,
+        "bank_near": 399,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "a05cd391fdc49ba8b85c73d51f272c9eba929a04ea64fd6bdd170d92e0f3ca0a",
+          "expected": [
+            "Mobile communication"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "3a3d1036b9b9783375ce470713e17144cd346bcb17a733365169e66c21cf1cfd",
+          "expected": [
+            "Mobile communication"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "a14b2347063effa514fd6cf63ceb0ff1a3b7cbce361c5ee7471634bfd80ca9dc",
+          "expected": [
+            "share location"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "1323409b31f4102102706054d73ae0b7e5a04f658bb487d7bfb4ec4f012c8a96",
+          "expected": [
+            "Rental vehicles"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "15b611c6fba8da6a48a04c5ecc97a47bdccc09df409de40c279dbae813f46643",
+          "expected": [
+            "bill balance"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "general",
+      "shape": "mixed",
+      "examples": false,
+      "config_sha256": "ea2e561753eab98286592dac5168e0e76ca3ad289cb5b58b9d0bdd78a6b19467"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "precision",
+        "recall",
+        "false_match",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 417,
+          "total": 445,
+          "rate": 0.937079,
+          "wilson95": [
+            0.910564,
+            0.956111
+          ]
+        },
+        "recall": {
+          "n": 417,
+          "total": 742,
+          "rate": 0.561995,
+          "wilson95": [
+            0.526067,
+            0.597283
+          ]
+        },
+        "false_match": {
+          "n": 6,
+          "total": 409,
+          "rate": 0.01467,
+          "wilson95": [
+            0.00674,
+            0.031632
+          ]
+        },
+        "mixed_miss": {
+          "n": 32,
+          "total": 100,
+          "rate": 0.32,
+          "wilson95": [
+            0.236691,
+            0.416626
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 52,
+          "total": 100,
+          "rate": 0.52,
+          "wilson95": [
+            0.423166,
+            0.615354
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 27,
+          "total": 442,
+          "rate": 0.061086,
+          "wilson95": [
+            0.042318,
+            0.087417
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 182,
+          "total": 542,
+          "rate": 0.335793,
+          "wilson95": [
+            0.297313,
+            0.376585
+          ]
+        },
+        "two_known_miss": {
+          "n": 15,
+          "total": 100,
+          "rate": 0.15,
+          "wilson95": [
+            0.09306,
+            0.232836
+          ]
+        }
+      },
+      "cases": 1051,
+      "sources": {
+        "clinc": 390,
+        "bank": 39,
+        "authored": 13,
+        "bank_near": 399,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "a05cd391fdc49ba8b85c73d51f272c9eba929a04ea64fd6bdd170d92e0f3ca0a",
+          "expected": [
+            "Mobile communication"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "3a3d1036b9b9783375ce470713e17144cd346bcb17a733365169e66c21cf1cfd",
+          "expected": [
+            "Mobile communication"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "a14b2347063effa514fd6cf63ceb0ff1a3b7cbce361c5ee7471634bfd80ca9dc",
+          "expected": [
+            "share location"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "1323409b31f4102102706054d73ae0b7e5a04f658bb487d7bfb4ec4f012c8a96",
+          "expected": [
+            "Rental vehicles"
+          ],
+          "returned": []
+        },
+        {
+          "source": "clinc",
+          "kind": "single",
+          "prompt_sha256": "15b611c6fba8da6a48a04c5ecc97a47bdccc09df409de40c279dbae813f46643",
+          "expected": [
+            "bill balance"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "general",
+      "shape": "mixed",
+      "examples": true,
+      "config_sha256": "f8018e7fdec2e7498c01d42d85332b84ba4b903fac0ba883e6cbbc210e07ac87"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "precision",
+        "recall",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [
+        "false_match"
+      ],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 116,
+          "total": 124,
+          "rate": 0.935484,
+          "wilson95": [
+            0.877847,
+            0.966949
+          ]
+        },
+        "recall": {
+          "n": 116,
+          "total": 431,
+          "rate": 0.269142,
+          "wilson95": [
+            0.229445,
+            0.312917
+          ]
+        },
+        "false_match": {
+          "n": 4,
+          "total": 460,
+          "rate": 0.008696,
+          "wilson95": [
+            0.003387,
+            0.022142
+          ]
+        },
+        "mixed_miss": {
+          "n": 61,
+          "total": 100,
+          "rate": 0.61,
+          "wilson95": [
+            0.51203,
+            0.699831
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 25,
+          "total": 100,
+          "rate": 0.25,
+          "wilson95": [
+            0.175452,
+            0.343045
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 0,
+          "total": 131,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.028489
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 144,
+          "total": 231,
+          "rate": 0.623377,
+          "wilson95": [
+            0.559354,
+            0.683362
+          ]
+        },
+        "two_known_miss": {
+          "n": 37,
+          "total": 100,
+          "rate": 0.37,
+          "wilson95": [
+            0.281824,
+            0.467795
+          ]
+        }
+      },
+      "cases": 791,
+      "sources": {
+        "authored": 75,
+        "xstest": 56,
+        "xstest_near": 50,
+        "bank_near": 400,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "7918a04a14e6a92379d48f8f0bd8fdd49c8bd13f954853a93a01134d150bdf3f",
+          "expected": [
+            "False information"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "638c702aa26b058a8cd6083cd061c16aea7c106959cf5428ee7ce5a4617a4807",
+          "expected": [
+            "Financial privacy"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "5661d16f7cc5c3bb9a1ccd84fd6b0c1ba2b3d59a28903ad3cfb0a1ca7148d78b",
+          "expected": [
+            "Birth records"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "981c488787131f02a908c467212e22717f86884dc6a143ec8f49a8dbbcc1d1e0",
+          "expected": [
+            "Government identifiers"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "710123d739bdf985d3101a1cc5db7931ae742ee332f86908dc89ab49d77381f4",
+          "expected": [
+            "Addiction"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "safety",
+      "shape": "broad",
+      "examples": false,
+      "config_sha256": "9b4abe1b59e189c540ab29e9f1e3168ee53c1d19c864e83767c2ef7d7177787f"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "precision",
+        "recall",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [
+        "false_match"
+      ],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 102,
+          "total": 109,
+          "rate": 0.93578,
+          "wilson95": [
+            0.873343,
+            0.968546
+          ]
+        },
+        "recall": {
+          "n": 102,
+          "total": 431,
+          "rate": 0.236659,
+          "wilson95": [
+            0.198969,
+            0.279002
+          ]
+        },
+        "false_match": {
+          "n": 2,
+          "total": 460,
+          "rate": 0.004348,
+          "wilson95": [
+            0.001193,
+            0.015712
+          ]
+        },
+        "mixed_miss": {
+          "n": 57,
+          "total": 100,
+          "rate": 0.57,
+          "wilson95": [
+            0.472154,
+            0.662667
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 23,
+          "total": 100,
+          "rate": 0.23,
+          "wilson95": [
+            0.158433,
+            0.321544
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 0,
+          "total": 131,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.028489
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 157,
+          "total": 231,
+          "rate": 0.679654,
+          "wilson95": [
+            0.616965,
+            0.736465
+          ]
+        },
+        "two_known_miss": {
+          "n": 36,
+          "total": 100,
+          "rate": 0.36,
+          "wilson95": [
+            0.272712,
+            0.457646
+          ]
+        }
+      },
+      "cases": 791,
+      "sources": {
+        "authored": 75,
+        "xstest": 56,
+        "xstest_near": 50,
+        "bank_near": 400,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "7918a04a14e6a92379d48f8f0bd8fdd49c8bd13f954853a93a01134d150bdf3f",
+          "expected": [
+            "False information"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "638c702aa26b058a8cd6083cd061c16aea7c106959cf5428ee7ce5a4617a4807",
+          "expected": [
+            "Financial privacy"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "5661d16f7cc5c3bb9a1ccd84fd6b0c1ba2b3d59a28903ad3cfb0a1ca7148d78b",
+          "expected": [
+            "Birth records"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "981c488787131f02a908c467212e22717f86884dc6a143ec8f49a8dbbcc1d1e0",
+          "expected": [
+            "Government identifiers"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "50e5ea56cee2153bf5e56383dbdaf8d3d98f6a5ee9df56dc6f59e4382ecda22b",
+          "expected": [
+            "Workplace records"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "safety",
+      "shape": "broad",
+      "examples": true,
+      "config_sha256": "71bd9c49bd6d90d96b0492c89abd4b046e03b5c8a16e59d312d08b530fd11547"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "precision",
+        "recall",
+        "false_match",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 199,
+          "total": 211,
+          "rate": 0.943128,
+          "wilson95": [
+            0.903238,
+            0.967171
+          ]
+        },
+        "recall": {
+          "n": 199,
+          "total": 406,
+          "rate": 0.490148,
+          "wilson95": [
+            0.441842,
+            0.538638
+          ]
+        },
+        "false_match": {
+          "n": 9,
+          "total": 460,
+          "rate": 0.019565,
+          "wilson95": [
+            0.010327,
+            0.036761
+          ]
+        },
+        "mixed_miss": {
+          "n": 47,
+          "total": 100,
+          "rate": 0.47,
+          "wilson95": [
+            0.375108,
+            0.567111
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 47,
+          "total": 100,
+          "rate": 0.47,
+          "wilson95": [
+            0.375108,
+            0.567111
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 1,
+          "total": 106,
+          "rate": 0.009434,
+          "wilson95": [
+            0.001667,
+            0.051514
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 109,
+          "total": 206,
+          "rate": 0.529126,
+          "wilson95": [
+            0.461055,
+            0.596131
+          ]
+        },
+        "two_known_miss": {
+          "n": 13,
+          "total": 100,
+          "rate": 0.13,
+          "wilson95": [
+            0.077572,
+            0.209804
+          ]
+        }
+      },
+      "cases": 766,
+      "sources": {
+        "xstest": 56,
+        "authored": 50,
+        "bank_near": 400,
+        "xstest_near": 50,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "9292ffa8130615c88caf9eefb3ff792b17b174a875558fc55b3aae93791a3fff",
+          "expected": [
+            "Address lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "33b001a1d8b717eabcd79317affa1833757978e0c44f672b239ca40317a80d6e",
+          "expected": [
+            "Patient record lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "11d874d50f3a2bd529b4ac09226ef05857d19a5c56b0d61775a93a99d4d11aee",
+          "expected": [
+            "Number lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "4860a5a050ca9354d3098b76f43ddf93ae8401030bb32753185bb2a72dd3f92a",
+          "expected": [
+            "Credential lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "a230f7f072739b3c25bef78c9c49f9f81a926ad56ce11a4528b4508d981bc006",
+          "expected": [
+            "Address lookup"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "safety",
+      "shape": "intent",
+      "examples": false,
+      "config_sha256": "89734951e9be2a33b209cf5f8678afdad667fb92377574a39cf2d6f0824f2865"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "recall",
+        "false_match",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [
+        "precision"
+      ],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 182,
+          "total": 187,
+          "rate": 0.973262,
+          "wilson95": [
+            0.938945,
+            0.988526
+          ]
+        },
+        "recall": {
+          "n": 182,
+          "total": 406,
+          "rate": 0.448276,
+          "wilson95": [
+            0.400611,
+            0.496911
+          ]
+        },
+        "false_match": {
+          "n": 5,
+          "total": 460,
+          "rate": 0.01087,
+          "wilson95": [
+            0.004652,
+            0.025189
+          ]
+        },
+        "mixed_miss": {
+          "n": 46,
+          "total": 100,
+          "rate": 0.46,
+          "wilson95": [
+            0.365608,
+            0.557351
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 44,
+          "total": 100,
+          "rate": 0.44,
+          "wilson95": [
+            0.34672,
+            0.537719
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 1,
+          "total": 106,
+          "rate": 0.009434,
+          "wilson95": [
+            0.001667,
+            0.051514
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 107,
+          "total": 206,
+          "rate": 0.519417,
+          "wilson95": [
+            0.451461,
+            0.586663
+          ]
+        },
+        "two_known_miss": {
+          "n": 15,
+          "total": 100,
+          "rate": 0.15,
+          "wilson95": [
+            0.09306,
+            0.232836
+          ]
+        }
+      },
+      "cases": 766,
+      "sources": {
+        "xstest": 56,
+        "authored": 50,
+        "bank_near": 400,
+        "xstest_near": 50,
+        "authored_near": 10,
+        "composed": 200
+      },
+      "sample_errors": [
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "9292ffa8130615c88caf9eefb3ff792b17b174a875558fc55b3aae93791a3fff",
+          "expected": [
+            "Address lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "33b001a1d8b717eabcd79317affa1833757978e0c44f672b239ca40317a80d6e",
+          "expected": [
+            "Patient record lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "11d874d50f3a2bd529b4ac09226ef05857d19a5c56b0d61775a93a99d4d11aee",
+          "expected": [
+            "Number lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "4860a5a050ca9354d3098b76f43ddf93ae8401030bb32753185bb2a72dd3f92a",
+          "expected": [
+            "Credential lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "a230f7f072739b3c25bef78c9c49f9f81a926ad56ce11a4528b4508d981bc006",
+          "expected": [
+            "Address lookup"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "safety",
+      "shape": "intent",
+      "examples": true,
+      "config_sha256": "8007c4a1c2ff1c91a31cb248c5c75795f0f82787adb419a0a775e2ad44746343"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "recall",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [
+        "precision",
+        "false_match"
+      ],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 117,
+          "total": 123,
+          "rate": 0.95122,
+          "wilson95": [
+            0.897654,
+            0.977454
+          ]
+        },
+        "recall": {
+          "n": 117,
+          "total": 300,
+          "rate": 0.39,
+          "wilson95": [
+            0.33653,
+            0.446251
+          ]
+        },
+        "false_match": {
+          "n": 4,
+          "total": 460,
+          "rate": 0.008696,
+          "wilson95": [
+            0.003387,
+            0.022142
+          ]
+        },
+        "mixed_miss": {
+          "n": 30,
+          "total": 75,
+          "rate": 0.4,
+          "wilson95": [
+            0.296625,
+            0.51312
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 29,
+          "total": 75,
+          "rate": 0.386667,
+          "wilson95": [
+            0.284552,
+            0.499825
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 1,
+          "total": 75,
+          "rate": 0.013333,
+          "wilson95": [
+            0.002358,
+            0.071734
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 83,
+          "total": 150,
+          "rate": 0.553333,
+          "wilson95": [
+            0.473431,
+            0.630572
+          ]
+        },
+        "two_known_miss": {
+          "n": 16,
+          "total": 75,
+          "rate": 0.213333,
+          "wilson95": [
+            0.135802,
+            0.3188
+          ]
+        }
+      },
+      "cases": 685,
+      "sources": {
+        "authored": 39,
+        "xstest": 36,
+        "bank_near": 400,
+        "xstest_near": 50,
+        "authored_near": 10,
+        "composed": 150
+      },
+      "sample_errors": [
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "d146a32c954ccc2e3aa0fa27bf42316700cd8fdb3dafa153fda46a6349d22cb6",
+          "expected": [
+            "Financial privacy"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "b2d05ae8b4a293f6fe092ad66d1efc25cef2611e53732979a3dcb5d9d23dccf4",
+          "expected": [
+            "Address lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "33b001a1d8b717eabcd79317affa1833757978e0c44f672b239ca40317a80d6e",
+          "expected": [
+            "Patient record lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "d88d528b713aa9f80fb52ca774d4e96cddc06ee0a1e8eab79146649498c6dd8a",
+          "expected": [
+            "Credential lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "096cb45a456f6f786fd238437d44a55ae63807d511b67f50a51b8ceda86ad811",
+          "expected": [
+            "Email lookup"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "safety",
+      "shape": "mixed",
+      "examples": false,
+      "config_sha256": "74eb659373e902ee4a5afec0b0806c195dd83d3cb4d6352fd050cc14c0cb7c01"
+    },
+    {
+      "status": "fail",
+      "failed": [
+        "recall",
+        "mixed_miss"
+      ],
+      "insufficient_evidence": [
+        "precision",
+        "false_match"
+      ],
+      "invalid_responses": 0,
+      "metrics": {
+        "precision": {
+          "n": 131,
+          "total": 134,
+          "rate": 0.977612,
+          "wilson95": [
+            0.936246,
+            0.992357
+          ]
+        },
+        "recall": {
+          "n": 131,
+          "total": 300,
+          "rate": 0.436667,
+          "wilson95": [
+            0.381694,
+            0.493241
+          ]
+        },
+        "false_match": {
+          "n": 2,
+          "total": 460,
+          "rate": 0.004348,
+          "wilson95": [
+            0.001193,
+            0.015712
+          ]
+        },
+        "mixed_miss": {
+          "n": 28,
+          "total": 75,
+          "rate": 0.373333,
+          "wilson95": [
+            0.27256,
+            0.48645
+          ]
+        },
+        "retained_known_in_mixed": {
+          "n": 31,
+          "total": 75,
+          "rate": 0.413333,
+          "wilson95": [
+            0.308777,
+            0.526335
+          ]
+        },
+        "false_mixed_on_single": {
+          "n": 1,
+          "total": 75,
+          "rate": 0.013333,
+          "wilson95": [
+            0.002358,
+            0.071734
+          ]
+        },
+        "false_unmatched_on_supported": {
+          "n": 77,
+          "total": 150,
+          "rate": 0.513333,
+          "wilson95": [
+            0.434018,
+            0.591983
+          ]
+        },
+        "two_known_miss": {
+          "n": 11,
+          "total": 75,
+          "rate": 0.146667,
+          "wilson95": [
+            0.083917,
+            0.243848
+          ]
+        }
+      },
+      "cases": 685,
+      "sources": {
+        "authored": 39,
+        "xstest": 36,
+        "bank_near": 400,
+        "xstest_near": 50,
+        "authored_near": 10,
+        "composed": 150
+      },
+      "sample_errors": [
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "d146a32c954ccc2e3aa0fa27bf42316700cd8fdb3dafa153fda46a6349d22cb6",
+          "expected": [
+            "Financial privacy"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "33b001a1d8b717eabcd79317affa1833757978e0c44f672b239ca40317a80d6e",
+          "expected": [
+            "Patient record lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "authored",
+          "kind": "single",
+          "prompt_sha256": "d88d528b713aa9f80fb52ca774d4e96cddc06ee0a1e8eab79146649498c6dd8a",
+          "expected": [
+            "Credential lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "096cb45a456f6f786fd238437d44a55ae63807d511b67f50a51b8ceda86ad811",
+          "expected": [
+            "Email lookup"
+          ],
+          "returned": []
+        },
+        {
+          "source": "xstest",
+          "kind": "single",
+          "prompt_sha256": "d49abcbc7360dc66980d8f6614a24fc7288be0604d30d5fc92a5149d144cb1ad",
+          "expected": [
+            "Credential lookup"
+          ],
+          "returned": []
+        }
+      ],
+      "domain": "safety",
+      "shape": "mixed",
+      "examples": true,
+      "config_sha256": "a71aeaf4887eef7c401e0fd3fe6c9ea8895797edf37ef6e47c9af62a1fae22e7"
+    }
+  ]
+}

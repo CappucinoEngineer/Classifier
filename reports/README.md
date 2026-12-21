@@ -1,6 +1,14 @@
 # Verification results
 
-## Release status
+## MiniLM selection
+
+The CLI defaults to MiniLM L6 with INT8 ONNX inference and the original calibrated scorer. The original evaluation and timing tables below use that combination. The Mac backend runs the same six contextual layers with full-precision weights. The scorer was trained using the INT8 encoder, so both backends were evaluated through the CLI.
+
+The competition scorer reduced the proportion of unrelated prompts receiving a general intent from 3.91% to 2.69% with examples on ONNX. General intent recall also fell from 80.17% to 75.48%. On safety intents with examples, recall fell from 50.25% to 43.84% and the unrelated false-match rate increased from 0.43% to 1.09%. These results motivated retaining the baseline scorer. [ONNX competition scorer](quality-minilm-onnx-v2.json) · [Mac competition scorer](quality-minilm-mac.json)
+
+On the Mac backend with the baseline scorer and examples, general intent precision was 96.48% and recall was 80.53%. Unrelated false matches remained at 3.91% and 19% of mixed requests missed the unmatched portion. Safety intent precision was 99.00% and recall was 48.77%. Each of the twelve domain/configuration combinations missed at least one release target. [Mac baseline scorer](quality-minilm-mac-baseline.json)
+
+## Original release measurements
 
 Both encoders failed the quality criteria. The CLI is available for evaluation. A safety harness that depends on the agreed accuracy targets requires better coverage of unseen topics and mixed requests.
 

@@ -17,6 +17,7 @@ class MacMiniLM:
             key: np.ndarray(meta["shape"], "<f4", buffer, 8 + size + meta["data_offsets"][0])
             for key, meta in header.items() if meta.get("dtype") == "F32"
         }
+
     def norm(self, x, key):
         x -= x.mean(axis=-1, keepdims=True)
         x /= np.sqrt(np.einsum("ij,ij->i", x, x)[:, None] / x.shape[1] + 1e-12)
