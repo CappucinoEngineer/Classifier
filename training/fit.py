@@ -107,8 +107,4 @@ def build(model):
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or ["potion","minilm"]:
-        if name == "minilm":
-            from training.fit_competition import build as fit_minilm
-            fit_minilm(ROOT / "training")
-        else:
-            build(name)
+        build(name)

@@ -101,7 +101,7 @@ def build(output):
     params = dict(whiten=True, coef=first[:-1].tolist(), intercept=first[-1], competition=second.tolist(),
                   coverage_cutoff=cutoff, dataset="CLINC150", fit_intents=names[:75],
                   calibration_intents=names[75:100])
-    (output / "minilm.json").write_text(json.dumps(params, indent=2)+"\n")
+    (output / "minilm-competition.json").write_text(json.dumps(params, indent=2)+"\n")
 
 
 if __name__ == "__main__":

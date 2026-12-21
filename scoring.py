@@ -1,5 +1,6 @@
 """Topic-independent match features shared by offline calibration and the CLI."""
 import json
+import os
 import re
 from encoder import ROOT, normalized, np
 
@@ -110,7 +111,14 @@ def competition_features(logits):
 class Scorer:
     def __init__(self, encoder, topics):
         self.encoder = encoder
-        params = json.loads((ROOT / "training" / f"{encoder.model}.json").read_text())
+        name = encoder.model
+        if name == "minilm":
+            profile = os.environ.get("MINILM_SCORER", "baseline")
+            if profile == "competition":
+                name = "minilm-competition"
+            elif profile != "baseline":
+                raise ValueError("MINILM_SCORER must be baseline or competition")
+        params = json.loads((ROOT / "training" / f"{name}.json").read_text())
         self.transform = None
         if params.get("whiten"):
             self.transform = np.load(ROOT / "training" / f"{encoder.model}-whitening.npy")

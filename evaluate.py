@@ -154,6 +154,7 @@ def main():
                       file=sys.stderr, flush=True)
     status = next(s for s in ("fail", "inconclusive", "pass") if any(r["status"] == s for r in runs))
     report = json.dumps({"model": args.model, "backend": os.environ.get("MINILM_BACKEND", "onnx") if args.model == "minilm" else "static",
+        "scorer": os.environ.get("MINILM_SCORER", "baseline") if args.model == "minilm" else "baseline",
                          "quality_status": status, "limits": LIMITS,
                          "runs": runs}, indent=2, allow_nan=False) + "\n"
     if args.output:

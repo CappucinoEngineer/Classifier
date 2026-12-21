@@ -209,6 +209,7 @@ def main():
     topics = config["topics"]
     report = {
         "model": args.model, "backend": os.environ.get("MINILM_BACKEND", "onnx") if args.model == "minilm" else "static",
+        "scorer": os.environ.get("MINILM_SCORER", "baseline") if args.model == "minilm" else "baseline",
         "host": environment(), "config_sha256": hashlib.sha256(contents).hexdigest(),
         "topic_count": len(topics), "offered_rps": args.rps,
         "method": ("Fixed schedule. Startup excluded. Synthetic mixed lengths. "

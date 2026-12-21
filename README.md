@@ -60,6 +60,8 @@ python3 tools/fetch.py minilm-mac
 MINILM_BACKEND=mac ./classifier --config topics.yaml --text "Why was my card declined?"
 ```
 
+The default scorer uses the calibrated baseline. Select `MINILM_SCORER=competition` to evaluate the alternative that whitens embeddings and scores the lead over the nearest competing topic. Reproduce its fit with `python3 -B -m training.fit_competition --output-dir training`.
+
 ## Verification
 
 ```sh
