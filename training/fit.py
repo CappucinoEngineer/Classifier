@@ -10,17 +10,32 @@ from collections import defaultdict
 import json
 
 
-def fit(x, y, penalty):
+def fit(x, y, penalty, bounds=None):
     def objective(beta):
         z = x @ beta[:-1] + beta[-1]
         error = expit(z) - y
         loss = (np.logaddexp(0, z) - y*z).sum() + penalty * (beta[:-1]**2).sum()/2
         return loss, np.r_[x.T @ error + penalty*beta[:-1], error.sum()]
-    result = minimize(objective, np.zeros(x.shape[1]+1), jac=True, method="L-BFGS-B",
+    result = minimize(objective, np.zeros(x.shape[1]+1), jac=True, method="L-BFGS-B", bounds=bounds,
                       options={"maxiter": 500, "ftol":1e-10})
     if not result.success:
         raise RuntimeError(result.message)
     return result.x
+
+
+def coverage_cutoff(scores, known):
+    """Minimize balanced error over validation requests, keeping ties together."""
+    order = np.argsort(scores, kind="stable")
+    scores, known = scores[order], known[order]
+    scores, ends = np.unique(scores, return_index=True)
+    ends = np.r_[ends[1:] - 1, len(known) - 1]
+    missed_known = np.cumsum(known)[ends] / known.sum()
+    accepted_oos = 1 - np.cumsum(~known)[ends] / (~known).sum()
+    errors = missed_known + accepted_oos
+    # An always-match baseline has 100% OOS error and zero missed known requests.
+    if errors.min() > 1:
+        return 0.0
+    return float(scores[np.flatnonzero(errors == errors.min())[-1]])
 
 
 def build(model):
@@ -31,7 +46,6 @@ def build(model):
     # Never consume the last 25 topics or the official test examples here.
     names = list(groups)[:125]
     encoder = Encoder(model)
-    rng = np.random.default_rng(21)
     cache = {}
     def vector(s):
         if s not in cache:
@@ -42,18 +56,24 @@ def build(model):
         if not items:
             return np.empty((0, encoder.dim), dtype=np.float32)
         return np.stack([vector(s) for s in items])
-    train_x, train_y, val_x, val_y = [], [], [], []
+    train_x, train_y, val_x, val_y, val_known = [], [], [], [], []
     for offset in range(0, 125, 25):
         labels = names[offset:offset+25]
         is_val = offset == 100
         xs, ys = (val_x, val_y) if is_val else (train_x, train_y)
         outside = data["oos_val" if is_val else "oos_train"]
+        prototypes = np.stack([encode(groups[label][:4]).mean(axis=0) for label in labels])
+        prototypes /= np.maximum(np.linalg.norm(prototypes, axis=1, keepdims=True), 1e-9)
+        similarity = prototypes @ prototypes.T
+        np.fill_diagonal(similarity, -np.inf)
+        neighbors = np.argsort(-similarity, axis=1, kind="stable")
         for rep, count in enumerate([0, 2, 5, 9]):
             config = []
-            for label in labels:
+            for i, label in enumerate(labels):
                 examples = groups[label]
-                # Rotate independent configuration examples; other labels supply exclusions.
-                neg = [groups[rng.choice([k for k in labels if k != label])][0]] if rep >= 2 else []
+                # Use confusable neighboring intents as exclusions. Each example
+                # is drawn from configuration rows, disjoint from scored prompts.
+                neg = [groups[labels[j]][rep] for j in neighbors[i, :rep - 1]] if rep >= 2 else []
                 config.append(dict(name=label.replace("_", " "), description=examples[rep],
                                    examples=dict(positive=examples[4:4+count], negative=neg)))
             idx = Index(config, encode)
@@ -62,24 +82,25 @@ def build(model):
             prompts += [(s, -1) for s, _ in outside]
             for text, label in prompts:
                 x = idx.features(text, vector(text))
-                # Subsample distant negatives but keep all plausible competitors.
-                best = np.argsort(x[:, 2])[-6:]
-                if label >= 0:
-                    best = np.union1d(best,[label])
-                xs.append(x[best])
-                ys.append((best == label).astype(float))
+                xs.append(x)
+                ys.append(np.arange(len(labels)) == label)
+                if is_val:
+                    val_known.append(label >= 0)
         print(model,offset+25,"intents", flush=True)
     x, y = np.vstack(train_x), np.concatenate(train_y)
-    beta = fit(x,y,2.0)
-    # Exclusions are optional. Never increase the score because of a negative example.
-    beta[11:13] = np.minimum(beta[11:13],[-4.0,-6.0])
+    bounds = [(None, None)] * (x.shape[1] + 1)
+    bounds[11:13] = [(None, 0)] * 2
+    beta = fit(x, y, 2.0, bounds=bounds)
     vx, vy = np.vstack(val_x), np.concatenate(val_y)
-    a,b = fit((vx @ beta[:-1] + beta[-1])[:,None],vy,0.01)
+    a, b = fit((vx @ beta[:-1] + beta[-1])[:, None], vy, 0.01,
+               bounds=[(0, None), (None, None)])
     beta *= a
     beta[-1] += b
     p = expit(vx @ beta[:-1]+beta[-1])
     print("Validation Brier score",np.mean((p-vy)**2))
-    params = dict(coef=beta[:-1].tolist(), intercept=beta[-1], dataset="CLINC150",
+    score_max = p.reshape(len(val_known), -1).max(axis=1)
+    coverage = coverage_cutoff(score_max, np.asarray(val_known))
+    params = dict(coef=beta[:-1].tolist(), intercept=beta[-1], coverage_cutoff=coverage, dataset="CLINC150",
                   fit_intents=names[:100], calibration_intents=names[100:])
     (ROOT/"training"/f"{model}.json").write_text(json.dumps(params, indent=2)+"\n")
 

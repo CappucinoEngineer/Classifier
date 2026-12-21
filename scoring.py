@@ -79,8 +79,10 @@ class Index:
                 row[10] = 1
             neg, neg_lex = self.negative[i]
             if len(neg):
-                row[11] = max(0, float((neg @ vec).max()))
-                row[12] = max(overlap(tokens, w) for w in neg_lex)
+                match_cosine = max(row[0], row[1], row[2], row[7])
+                match_overlap = max(overlap(tokens, name), row[4], row[9])
+                row[11] = max(0, float((neg @ vec).max()) - match_cosine)
+                row[12] = max(0, max(overlap(tokens, w) for w in neg_lex) - match_overlap)
         # A weak nearest neighbour should not win merely because it is first.
         # Limit the effect of competition when two topics both fit.
         signal = np.maximum(out[:, 2], out[:, 7]) + 0.18*out[:, 3]
@@ -100,6 +102,7 @@ class Scorer:
         params = json.loads((ROOT / "training" / f"{encoder.model}.json").read_text())
         self.coef = np.asarray(params["coef"])
         self.intercept = params["intercept"]
+        self.coverage_cutoff = params["coverage_cutoff"]
 
     def predict(self, text, ids):
         x = self.index.features(text, self.encoder.vector(ids))

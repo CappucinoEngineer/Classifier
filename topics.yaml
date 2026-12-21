@@ -1,0 +1,73 @@
+classifier:
+  confidence_threshold: 0.95
+  max_tokens: 512
+  max_topics: 3
+  verbose: false
+topics:
+  - name: Banking
+    description: Banking services including accounts, card payments, declined card payment, and loans.
+    examples:
+      positive: ["What services does my bank offer?", "Can I open a bank account?"]
+  - name: Declined card payment
+    description: A banking card payment was denied or rejected at checkout.
+    examples:
+      positive: ["Why was my credit card declined?", "My card payment failed.", "Why did my card get declined?", "My card was rejected by the store."]
+      negative: ["How do I activate my card?"]
+  - name: Account balance
+    description: Banking account balance and available funds.
+    examples:
+      positive: ["What is my bank balance?", "How much money is in my account?"]
+  - name: Travel
+    description: Travel advice including flight cancellation, airfare, hotels and insurance.
+  - name: Flight cancellation
+    description: Cancel a travel reservation for a flight.
+    examples:
+      positive: ["How do I cancel my flight?", "Can you cancel my flight?", "I need to cancel my plane ticket."]
+  - name: Travel insurance
+    description: Travel insurance coverage for trips, delays and lost baggage.
+    examples:
+      positive: ["Compare travel insurance policies.", "Is my luggage covered by insurance?"]
+  - name: Weather
+    description: Local weather forecasts, rainfall and temperature.
+    examples:
+      positive: ["What is the weather tomorrow?", "Will it rain on Friday?"]
+  - name: Technology
+    description: Computers, software development, programming and technology.
+  - name: Software development
+    description: Programming, writing code, debugging and developing software.
+    examples:
+      positive: ["How do I build a REST API?", "Write me a Python script.", "Help me fix my code."]
+  - name: Education
+    description: Schools, universities, training and learning.
+  - name: Mathematics
+    description: Algebra, calculus, numbers and mathematical problems.
+  - name: Cooking
+    description: Recipes, cooking food, meal preparation and ingredients.
+    examples:
+      positive: ["How do I bake bread?", "Give me a pasta recipe."]
+  - name: Health
+    description: Medicine, healthcare, physical health and wellbeing.
+  - name: Science
+    description: Science including physics, chemistry, astronomy and biology.
+  - name: Sports
+    description: Sports teams, football, tennis and competitions.
+  - name: Economics
+    description: Inflation, interest rates, trade and economic growth.
+  - name: History
+    description: Past events, historical figures and civilizations.
+  - name: Music
+    description: Songs, bands, instruments and music production.
+  - name: Transportation
+    description: Public transport, trains, buses and traffic.
+  - name: Employment
+    description: Job applications, employment and workplace benefits.
+  - name: Shopping
+    description: Buying products, prices, stores and online purchases.
+  - name: Privacy
+    description: Personal data collection, privacy and confidentiality.
+  - name: Fraud prevention
+    description: Recognizing scams and protecting people against fraud.
+  - name: Photography
+    description: Cameras, lenses, lighting and photo composition.
+  - name: Gardening
+    description: Plant care, growing flowers and vegetables in a garden.
