@@ -136,7 +136,7 @@ def run(model, domain, shape, examples, topics, cases):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["potion", "minilm"], default="potion")
+    parser.add_argument("--model", choices=["potion", "minilm"], default="minilm")
     parser.add_argument("--output", type=Path, help="Path to a new JSON report")
     args = parser.parse_args()
     if args.output and args.output.exists():

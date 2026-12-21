@@ -194,7 +194,7 @@ def environment():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["potion", "minilm"], default="potion")
+    parser.add_argument("--model", choices=["potion", "minilm"], default="minilm")
     parser.add_argument("--config", type=Path, default=ROOT / "topics.yaml")
     parser.add_argument("--requests", type=int, default=100, help="per combination, after startup")
     parser.add_argument("--rps", type=float, default=5)

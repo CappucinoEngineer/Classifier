@@ -21,7 +21,7 @@ def normalized(x):
 
 
 class Encoder:
-    def __init__(self, model="potion"):
+    def __init__(self, model="minilm"):
         self.model = model
         base = ROOT / "models" / model
         if not (base / "tokenizer.json").exists():

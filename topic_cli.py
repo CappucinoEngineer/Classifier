@@ -139,7 +139,7 @@ def parse_args():
     source.add_argument("--stream", action="store_true", help='JSON Lines on stdin, one {"text": "..."} per line')
     source.add_argument("--text", help="Classify one prompt and exit")
     p.add_argument("--config", type=Path, default=ROOT/"topics.yaml")
-    p.add_argument("--model", choices=["potion", "minilm"], default="potion")
+    p.add_argument("--model", choices=["potion", "minilm"], default="minilm")
     p.add_argument("--threshold", help="Strict minimum confidence (0..1) or off")
     p.add_argument("--max-tokens", type=int)
     p.add_argument("--verbose", action="store_true", help="Include mixed and unmatched flags")

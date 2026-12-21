@@ -4,13 +4,13 @@ A local command-line classifier for applications with a changing topic allowlist
 
 ## Run locally
 
-Use Python 3.12. The default encoder uses Model2Vec Potion 2M. Install the runtime and fetch its tokenizer and weights once. The CLI uses the local files for subsequent inference.
+Use Python 3.12. The default encoder uses the six-layer MiniLM sentence encoder with INT8 weights. Install the runtime and fetch its tokenizer and weights once. The CLI uses the local files for subsequent inference.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 tools/fetch.py potion
+python3 tools/fetch.py minilm
 ./classifier --config topics.yaml --text "Why was my credit card declined?"
 ```
 
@@ -51,7 +51,7 @@ In streaming mode, the CLI checks for a changed file before processing each reco
 | [MiniLM L6 INT8](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/main/onnx) | A 23 MB contextual model can improve recall. The CLI uses ONNX Runtime on one inference thread and overlapping windows for long prompts. Runtime memory and latency are measured separately. |
 | [MiniLM NLI cross-encoder](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768) | The design reference compares a prompt with each topic definition directly. With 25 topics it requires up to 25 pair evaluations per segment. The shipped benchmark compares the first two candidates. |
 
-To try MiniLM, install the development requirements, fetch its CPU-specific model and add `--model minilm` to either CLI mode. The fetcher verifies pinned SHA-256 hashes and preserves existing files. Topic and tokenizer vectors remain local. Adding topics requires no training.
+For the smaller Potion comparison, run `python3 tools/fetch.py potion` and pass `--model potion` to either CLI mode. The fetcher verifies pinned SHA-256 hashes and preserves existing files. Topic and tokenizer vectors remain local. Adding topics requires no training.
 
 ## Verification
 
@@ -60,10 +60,10 @@ python3 -m pip install -r requirements-dev.txt
 python3 tools/fetch.py potion minilm data
 python3 -B -m unittest discover -s tests
 python3 -B -m unittest evaluation.test_protocol
-python3 -B evaluate.py --model potion
-python3 -B bench.py --model potion
+python3 -B evaluate.py --model minilm
+python3 -B bench.py --model minilm
 ```
 
-Use `--model minilm` to repeat the same checks. The evaluation measures predictions on broad topics, specific intents and overlapping definitions, with and without configuration examples. It reports recall, precision, false matches on wholly unrelated prompts and missed unrelated requests in mixed inputs. General and safety suites must each pass. The default benchmark measures end-to-end streaming P95 at 5 requests/s with 25 topics, under a required budget of 1 vCPU and 128 MB. The 50 ms target applies to the 512-token profile. The 1,024-token run and single-prompt startup are reported separately.
+Use `--model potion` to repeat the same checks with Potion. The evaluation measures predictions on broad topics, specific intents and overlapping definitions, with and without configuration examples. It reports recall, precision, false matches on wholly unrelated prompts and missed unrelated requests in mixed inputs. General and safety suites must each pass. The default benchmark measures end-to-end streaming P95 at 5 requests/s with 25 topics, under a required budget of 1 vCPU and 128 MB. The 50 ms target applies to the 512-token profile. The 1,024-token run and single-prompt startup are reported separately.
 
 Weights and datasets stay outside Git. The fitted scoring parameters and the directional relationship model are included. To reproduce training, run `python3 -B training/fit.py potion minilm` and `python3 -B -m training.relations_fit`. See the [evaluation protocol and dataset provenance](evaluation/README.md).
