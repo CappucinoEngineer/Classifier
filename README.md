@@ -85,6 +85,27 @@ Set `--threshold off` to inspect the highest scoring candidates. Otherwise a sco
 
 In streaming mode, the CLI checks for a changed file before processing each record. It builds a replacement topic index and relationships together. A failed reload preserves the last valid configuration. Automatic directional links let a qualifying specific intent suppress its broader topic for the same request. Ambiguous links can leave both labels eligible. Compact and verbose modes share their topic list. Verbose mode also returns `mixed_topic` and `has_unmatched_request`.
 
+## Discover candidate topics offline
+
+Save a batch of English prompts as `prompts.jsonl`, with one JSON object per line. For example, with the bundled topics:
+
+```jsonl
+{"text":"How do I feed my sourdough starter?"}
+{"text":"What should I feed a sourdough starter?"}
+{"text":"How often should I feed my sourdough starter?"}
+{"text":"today is a hot day today"}
+```
+
+```sh
+python3 -B discover.py prompts.jsonl --config topics.yaml --output topic-candidates.json
+```
+
+Open `topic-candidates.json` to review each proposed name, draft description, representative prompts and their line numbers in your input file. The report also counts matched, unmatched, invalid and oversized records. In this example, the weather prompt matches an existing topic and the sourdough prompts form a candidate.
+
+Discovery uses your configured confidence cutoff. A prompt enters clustering only if none of its request parts matches an existing topic. MiniLM groups distinct prompts using cosine similarity to a cluster's current center, in file order. Identical prompts after case and whitespace normalization contribute once to a cluster, and their occurrences are counted separately. Use `--similarity` to adjust the grouping threshold (default `0.60`) and `--min-cluster-size` to set the minimum number of distinct prompts (default `3`).
+
+Review and refine each `suggested_topic` before copying it under `topics:` in your configuration. Names and descriptions are heuristic drafts based on the prompts. Review safety categories against your policy and test approved topics on fresh examples. The command runs locally and includes representative prompt text in the report, so redact sensitive input before sharing it. `--output` requires a new path. Omit it to print the report to standard output.
+
 ## Model choice
 
 | Approach | Resource and accuracy tradeoff |

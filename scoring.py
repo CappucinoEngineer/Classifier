@@ -134,7 +134,10 @@ class Scorer:
         return normalized(vectors @ self.transform)
 
     def predict(self, text, ids):
-        x = self.index.features(text, self.project(self.encoder.vector(ids)))
+        return self.score_vector(text, self.encoder.vector(ids))
+
+    def score_vector(self, text, vector):
+        x = self.index.features(text, self.project(vector))
         logits = x @ self.coef + self.intercept
         if self.competition is not None:
             logits = competition_features(logits) @ self.competition[:-1] + self.competition[-1]
