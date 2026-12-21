@@ -11,6 +11,7 @@ import unittest
 import yaml
 
 import bench
+from tools.fetch import VARIANT
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = str(ROOT / "classifier")
@@ -57,6 +58,13 @@ class CommandLineTests(unittest.TestCase):
         cls.config = cls.directory / "topics.json"
         cls.config.write_text(json.dumps(TOPICS), encoding="utf-8")
         cls.options = ["--config", str(cls.config), "--model", "potion"]
+
+    @unittest.skipUnless((ROOT / "models/minilm" / VARIANT).exists(), "Requires MiniLM assets")
+    def test_default_model_matches_explicit_minilm(self):
+        options = ["--config", str(self.config), "--threshold", "off", "--text", PROMPT]
+        default = self.successful(*options)
+        self.assertEqual(default, self.successful("--model", "minilm", *options))
+        self.assertTrue(default[0]["topics"])
 
     def successful(self, *options, stdin=None):
         proc = invoke(*options, stdin=stdin)
