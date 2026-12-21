@@ -1,0 +1,26 @@
+# CLINC label | Broad label | Broad definition | Intent definition | Broad example | Broad-only test prompt
+book_flight|Air travel|Travel on commercial airlines including flights, booking and luggage.|Reserve seats on a flight.|Show me cheap air fares.|Where can I check a suitcase at the airport?
+shopping_list|Grocery lists|Reading, organising and changing grocery lists.|Read items already on a shopping list.|Add pears to my grocery list.|Cross rice off my list of groceries.
+text|Mobile communication|Sending or receiving SMS and phone calls.|Send a text message to another person.|Ring my brother.|Call the dentist's office.
+bill_balance|Bill management|Amounts, due dates and paying household or credit card bills.|Find out the amount owed on a bill.|When is my electricity bill due?|Set up automatic payments for my water bill.
+share_location|Location services|GPS position, local navigation and sharing coordinates.|Share the caller's current location with someone else.|Where am I right now?|How accurate is my GPS position downtown?
+redeem_rewards|Loyalty programs|Credit card rewards, points, earnings and benefits.|Use or redeem points for rewards.|How many miles did I earn?|Compare membership perks for frequent flyers.
+play_music|Music playback|Listening to songs, playback controls and audio settings.|Start playing music or a particular song.|Pause the track.|Can we skip this tune?
+calendar_update|Calendar|Read or update appointments and calendar entries.|Make changes to a calendar such as adding or deleting events.|How busy is my Monday?|When is my appointment with Kim?
+are_you_a_bot|Assistant identity|Identity and origin of a digital assistant.|Ask if the assistant is a bot or a real person.|Who built you?|Which company developed this assistant?
+gas|Vehicle fuel|Fuel selection, fuel levels, gas mileage and driving range.|Estimate how far a car can drive with the fuel left in the tank.|What kind of gasoline should I buy?|Is this car compatible with diesel?
+expiration_date|Payment card validity|When a payment card starts or stops being valid and renewal rules.|Look up when a bank card will expire.|Can I renew my debit card early?|What date does my new payment card become valid?
+update_playlist|Music collections|Viewing and editing playlists of songs.|Add, remove or change tracks in a playlist.|What's inside my workout playlist?|List the artists on my favourite playlist.
+cancel_reservation|Restaurant reservations|Making, changing or cancelling a restaurant table booking.|Cancel an existing restaurant reservation.|Reserve a table for lunch.|Does the bistro take bookings on Saturdays?
+tell_joke|Humour|Jokes, comedy, satire and humour.|Request a joke or something funny.|Who invented slapstick comedy?|Explain the difference between irony and satire.
+change_ai_name|Assistant naming|Viewing or customizing the name of an assistant.|Change what the assistant is called.|Tell me your current nickname.|How should I pronounce your name?
+how_old_are_you|Assistant biography|Personal details about the assistant such as its age and interests.|Ask how old the assistant is.|Which hobbies do you enjoy?|Do you have any pets?
+car_rental|Rental vehicles|Hiring a vehicle and rules for rental cars.|Find or reserve a rental car.|Do hire cars include insurance?|What happens if I return the rental vehicle late?
+jump_start|Car repair|Repair and maintenance of car components and batteries.|Start a car using jumper cables or a second battery.|When do I change the oil?|My brakes squeak whenever I stop.
+meal_suggestion|Menu planning|Ideas and planning for meals and menus.|Suggest a dish to eat.|How much food should I plan for six adults?|How many courses belong in a dinner menu?
+recipe|Cooking instructions|Preparation, heating and cooking techniques.|Give directions or a recipe for preparing a dish.|What is a bain marie?|Explain why kneading dough develops gluten.
+income|Earnings|Salary, wages and employment income.|Look up how much money the user earns.|When will my wages arrive?|Does overtime count toward taxable earnings?
+order|Retail purchases|Buying products and tracking online orders.|Place an order for a product.|Track yesterday's order.|Has the shop dispatched my package?
+traffic|Road conditions|Traffic levels, road works and road closures.|Check congestion or traffic on a route.|Are there any detours?|Which highways are shut for resurfacing?
+order_checks|Bank checks|Using or ordering paper bank checks and checkbooks.|Request a new book of checks.|Show me how to sign a check.|Where do I write the recipient on a cheque?
+card_declined|Card payments|Purchases made by debit or credit card, processing and rejected payments.|Explain a rejected or declined card payment.|How long do card payments take to settle?|My credit card purchase is still pending after a week.
